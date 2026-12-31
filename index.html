@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anjali Maske — The Shelf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --px: 8px;                 /* one art pixel */
+    --wall:#f3e6cd;            /* warm cream */
+    --wall-dk:#e7d5b3;
+    --ink:#4a3a28;             /* dark brown line work */
+    --wood:#9c6b3f;
+    --wood-dk:#7a4e2a;
+    --wood-hi:#b98a55;
+    --sun:#ffe9a8;
+    --beam:rgba(255,236,170,.42);
+    /* book palette */
+    --b-green:#5c8a4e; --b-red:#b5544a; --b-blue:#4e6f9c;
+    --b-yellow:#d9a441; --b-purple:#7a5a96; --b-teal:#4e948f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:#2b2320;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Press Start 2P", monospace;
+    overflow:auto;
+  }
+
+  /* ============ THE SCENE ============ */
+  .scene{
+    position:relative;
+    width: calc(var(--px) * 120);       /* 960 art px wide */
+    height: calc(var(--px) * 72);      /* 576 art px tall */
+    background:
+      linear-gradient(180deg, var(--wall) 0%, var(--wall) 78%, var(--wall-dk) 78%, var(--wall-dk) 100%);
+    overflow:hidden;
+    image-rendering:pixelated;
+  }
+  /* faint pixel grid over the whole wall so everything sits on one grid */
+  .scene::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:30;
+    background-image:
+      linear-gradient(to right, rgba(74,58,40,.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(74,58,40,.045) 1px, transparent 1px);
+    background-size: var(--px) var(--px);
+  }
+
+  /* ============ WINDOW + SUNLIGHT ============ */
+  .window{
+    position:absolute; z-index:1;
+    left: calc(var(--px)*10); top: calc(var(--px)*7);
+    width: calc(var(--px)*17); height: calc(var(--px)*17);
+    background:#bfe3ef;
+    border: calc(var(--px)*0.75) solid var(--wood-dk);
+    box-shadow: inset 0 0 0 calc(var(--px)*0.5) var(--wood-hi);
+  }
+  .window::before, .window::after{ /* cross frame */
+    content:"";position:absolute;background:var(--wood-dk);
+  }
+  .window::before{left:50%;top:0;bottom:0;width:calc(var(--px)*0.75);transform:translateX(-50%)}
+  .window::after{top:50%;left:0;right:0;height:calc(var(--px)*0.75);transform:translateY(-50%)}
+  .sun{
+    position:absolute; z-index:1;
+    left: calc(var(--px)*14); top: calc(var(--px)*3);
+    width: calc(var(--px)*3); height: calc(var(--px)*3);
+    background:#ffd75e; box-shadow:0 0 0 calc(var(--px)*0.5) rgba(255,215,94,.5);
+  }
+  .beam{
+    position:absolute; z-index:2; pointer-events:none;
+    left:calc(var(--px)*9); top:calc(var(--px)*7);
+    width:calc(var(--px)*40); height:calc(var(--px)*65);
+    background:linear-gradient(135deg, var(--beam), rgba(255,236,170,.08));
+    clip-path:polygon(0 0, 42% 0, 100% 100%, 30% 100%);
+  }
+
+  /* ============ NAME ON THE WALL ============ */
+  .name{
+    position:absolute; z-index:3;
+    left:calc(var(--px)*30); top:calc(var(--px)*13);
+    color:var(--ink);
+    font-size:calc(var(--px)*4.2);
+    letter-spacing:calc(var(--px)*0.6);
+    text-shadow: calc(var(--px)*0.5) calc(var(--px)*0.5) 0 #d9c39a;
+    white-space:nowrap;
+  }
+  .name small{
+    display:block;margin-top:calc(var(--px)*1.6);
+    font-size:calc(var(--px)*1.1);
+    color:#7c6a4f;letter-spacing:calc(var(--px)*0.35);
+    text-shadow:none;
+  }
+
+  /* ============ SHELF ============ */
+  .shelf{
+    position:absolute; z-index:5;
+    left:calc(var(--px)*8); bottom:calc(var(--px)*9);
+    width:calc(var(--px)*104); height:calc(var(--px)*3);
+    background:linear-gradient(180deg, var(--wood-hi) 0 33%, var(--wood) 33% 66%, var(--wood-dk) 66% 100%);
+    border:calc(var(--px)*0.25) solid var(--wood-dk);
+  }
+  .bracket{position:absolute;z-index:4;bottom:calc(var(--px)*12);
+    width:calc(var(--px)*3);height:calc(var(--px)*3);
+    background:var(--wood-dk);
+    clip-path:polygon(0 0,100% 0,100% 62%,0 100%);
+  }
+  .bracket.b1{left:calc(var(--px)*14)}
+  .bracket.b2{right:calc(var(--px)*14)}
+
+  /* the row that will hold books + objects */
+  .row{
+    position:absolute; z-index:6;
+    left:calc(var(--px)*8); bottom:calc(var(--px)*12);
+    width:calc(var(--px)*104); height:calc(var(--px)*26);
+    display:flex; align-items:flex-end; gap:calc(var(--px)*0.5);
+    padding:0 calc(var(--px)*3);
+  }
+
+  /* flat shadows: all fall to the RIGHT (sun is on the left) */
+  .fl{box-shadow:calc(var(--px)*0.75) calc(var(--px)*0.25) 0 rgba(74,58,40,.28)}
+
+  /* ============ SMALL OBJECTS ============ */
+  .obj{position:relative;flex:0 0 auto}
+  .obj .cap{position:absolute;left:50%;transform:translateX(-50%);
+    bottom:calc(var(--px)*-3.4);white-space:nowrap;
+    font-size:calc(var(--px)*0.9);color:#7c6a4f}
+
+  /* camera — computer vision */
+  .camera{width:calc(var(--px)*8);height:calc(var(--px)*5);background:#3d3d46;margin-left:calc(var(--px)*2)}
+  .camera::before{content:"";position:absolute;left:calc(var(--px)*2.5);top:calc(var(--px)*-1.2);
+    width:calc(var(--px)*3);height:calc(var(--px)*1.2);background:#3d3d46}
+  .camera::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:calc(var(--px)*2.6);height:calc(var(--px)*2.6);background:#20202a;border:calc(var(--px)*0.5) solid #6f6f7d;border-radius:50%}
+  .camera .flash{position:absolute;right:calc(var(--px)*0.6);top:calc(var(--px)*0.6);
+    width:calc(var(--px)*1);height:calc(var(--px)*1);background:#ffd75e}
+
+  /* trophy — SIH finals + Best Paper */
+  .trophy{width:calc(var(--px)*6);height:calc(var(--px)*8);margin-left:calc(var(--px)*3)}
+  .trophy .cup{width:100%;height:calc(var(--px)*4);background:#e8b93c;
+    clip-path:polygon(0 0,100% 0,86% 100%,14% 100%)}
+  .trophy .cup::before,.trophy .cup::after{content:"";position:absolute;top:calc(var(--px)*0.6);
+    width:calc(var(--px)*1.4);height:calc(var(--px)*2);background:#e8b93c}
+  .trophy .cup::before{left:calc(var(--px)*-1.2)}
+  .trophy .cup::after{right:calc(var(--px)*-1.2)}
+  .trophy .stem{width:calc(var(--px)*1.4);height:calc(var(--px)*1.4);background:#caa32f;margin:0 auto}
+  .trophy .base{width:calc(var(--px)*4.4);height:calc(var(--px)*1.6);background:#8a5a33;margin:0 auto}
+
+  /* envelope — the contact form */
+  .envelope{position:relative;flex:0 0 auto;cursor:pointer;margin-left:calc(var(--px)*3);
+    width:calc(var(--px)*7);height:calc(var(--px)*5);background:#fbf3df;
+    border:calc(var(--px)*0.25) solid #cbb78e}
+  .envelope .flap{position:absolute;inset:0;background:#efe0bd;
+    clip-path:polygon(0 0,100% 0,50% 62%)}
+  .envelope .seal{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);
+    width:calc(var(--px)*1.4);height:calc(var(--px)*1.4);background:var(--b-red);border-radius:50%}
+  .envelope:hover{transform:translateY(calc(var(--px)*-1))}
+
+  /* plant */
+  .plant{width:calc(var(--px)*6);height:calc(var(--px)*8);margin-left:calc(var(--px)*3)}
+  .plant .pot{position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+    width:calc(var(--px)*4.4);height:calc(var(--px)*3.4);background:#b5544a;
+    clip-path:polygon(0 0,100% 0,78% 100%,22% 100%)}
+  .plant .leaf{position:absolute;bottom:calc(var(--px)*3);left:50%;width:calc(var(--px)*1.6);height:calc(var(--px)*4.6);background:#5c8a4e;border-radius:50% 50% 0 0}
+  .plant .leaf.l{transform:translateX(-160%) rotate(-24deg)}
+  .plant .leaf.r{transform:translateX(60%) rotate(24deg)}
+  .plant .leaf.c{transform:translateX(-50%)}
+
+  /* spacer pushing objects to the right end */
+  .spacer{flex:1}
+
+  /* ============ BOOK MODE (later stages) ============ */
+  .book{
+    position:relative;flex:0 0 auto;cursor:pointer;
+    border:calc(var(--px)*0.25) solid rgba(0,0,0,.25);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .08s steps(2);
+  }
+  .book:hover{transform:translateY(calc(var(--px)*-1))}
+  .book .lbl{
+    writing-mode:vertical-rl;transform:rotate(180deg);
+    font-size:calc(var(--px)*0.85);color:#f7efdd;letter-spacing:calc(var(--px)*0.25);
+    padding:calc(var(--px)*0.5) 0;
+  }
+  .book .bands{position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(180deg, transparent 0 calc(var(--px)*0.6), rgba(255,255,255,.28) calc(var(--px)*0.6) calc(var(--px)*1.1), transparent calc(var(--px)*1.1)),
+      linear-gradient(0deg, transparent 0 calc(var(--px)*0.6), rgba(0,0,0,.18) calc(var(--px)*0.6) calc(var(--px)*1.1), transparent calc(var(--px)*1.1));
+  }
+
+  /* open-book modal */
+  .veil{position:fixed;inset:0;background:rgba(43,35,32,.75);display:none;z-index:50}
+  .veil.on{display:flex;align-items:center;justify-content:center}
+  .spread{
+    width:min(860px,92vw);background:#fbf3df;color:var(--ink);
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    border:calc(var(--px)*0.5) solid var(--wood-dk);
+    box-shadow:calc(var(--px)*1) calc(var(--px)*1) 0 rgba(0,0,0,.4);
+    font-size:13px;line-height:1.9;
+  }
+  .spread .page{padding:26px 28px;min-height:300px}
+  .spread .page h2{font-size:15px;margin-bottom:16px;color:var(--b-red)}
+  .spread .page ul{list-style:none}
+  .spread .page li{margin-bottom:12px}
+  .spread .page a{color:var(--b-blue);text-decoration:none;border-bottom:2px solid currentColor}
+  .spread .pg-r{background:#f3e6cd;border-left:3px solid #d9c39a}
+  .x{position:absolute;top:10px;right:14px;cursor:pointer;background:none;border:none;
+    font-family:inherit;font-size:16px;color:var(--ink)}
+  @media (max-width:1000px){ .scene{transform:scale(.62);transform-origin:top left;margin:6vh auto} }
+</style>
+</head>
+<body>
+
+<div class="scene" id="scene">
+  <div class="sun"></div>
+  <div class="window"></div>
+  <div class="beam"></div>
+
+  <div class="name">ANJALI MASKE
+    <small>AI &amp; DATA SCIENCE · COMPUTER VISION</small>
+  </div>
+
+  <div class="row" id="row">
+    <!-- BOOKS get injected here, stage by stage -->
+    <div class="spacer"></div>
+
+    <!-- the envelope: contact -->
+    <div class="obj envelope fl" id="envelope" title="Contact">
+      <span class="flap"></span><span class="seal"></span>
+      <span class="cap">CONTACT</span>
+    </div>
+
+    <!-- small objects, right end of the shelf -->
+    <div class="obj camera fl" title="Machine vision work">
+      <span class="flash"></span>
+      <span class="cap">VISION</span>
+    </div>
+    <div class="obj trophy fl" title="SIH Grand Finale (Top 5) · Best Paper NCISET 2025">
+      <div class="cup"></div><div class="stem"></div><div class="base"></div>
+      <span class="cap">AWARDS</span>
+    </div>
+    <div class="obj plant fl">
+      <div class="leaf l"></div><div class="leaf c"></div><div class="leaf r"></div><div class="pot"></div>
+      <span class="cap">GROWING</span>
+    </div>
+  </div>
+
+  <div class="shelf"></div>
+  <div class="bracket b1"></div>
+  <div class="bracket b2"></div>
+</div>
+
+<div class="veil" id="veil">
+  <div class="spread" id="spread">
+    <button class="x" onclick="document.getElementById('veil').classList.remove('on')">X</button>
+    <div class="page pg-l" id="pgL"></div>
+    <div class="page pg-r" id="pgR"></div>
+  </div>
+</div>
+
+<script>
+/* One entry per book. Later stages only push more entries here.
+   h = spine height in art-px, w = spine width in art-px. */
+const P = (txt,url)=>`<a href="${url}" target="_blank" rel="noopener">${txt}</a>`;
+const GH='#', LI='#', MAIL='mailto:placeholder@example.com', RES='#'; /* TODO: real links */
+
+const BOOKS = [
+  {key:'about', title:'ABOUT', color:'var(--b-green)', h:24, w:5,
+   left:`<h2>About me</h2>
+     <p>Anjali Maske.</p>
+     <p>B.Tech in Artificial Intelligence &amp; Data Science, 2026.</p>
+     <p>I work in machine learning and computer vision.</p>
+     <ul><li>Education: CSMSS Chhatrapati Shahu College of Engineering, Chhatrapati Sambhajinagar (DBATU), 2022–2026, CGPA 8.10.</li></ul>`,
+   right:`<h2>Skills &amp; links</h2>
+     <p>Python · SQL · PostgreSQL · Flask · REST APIs · TensorFlow · OpenCV · Git/GitHub</p>
+     <ul>
+       <li>${P('GitHub — add link',GH)}</li>
+       <li>${P('LinkedIn — add link',LI)}</li>
+       <li>${P('Email — add address',MAIL)}</li>
+       <li>${P('Resume — add link',RES)}</li>
+     </ul>`},
+
+  {key:'projects', title:'PROJECTS', color:'var(--b-red)', h:27, w:6,
+   left:`<h2>Fingerprint blood-group prediction</h2>
+     <ul><li>VGG16 transfer learning.</li><li>Flask web app.</li><li>[Add one result line here.]</li></ul>`,
+   right:`<h2>Face liveness detection</h2>
+     <ul><li>MediaPipe face landmarks.</li><li>OpenCV frames.</li><li>Flask web app.</li><li>[Add one result line here.]</li></ul>`},
+
+  {key:'experience', title:'EXPERIENCE', color:'var(--b-blue)', h:22, w:5,
+   left:`<h2>MVIS (Machine Vision) Intern</h2>
+     <p>Novius Technologies India Pvt. Ltd., Pune.</p>
+     <p>Dec 2025 – Mar 2026.</p>`,
+   right:`<h2>What I did</h2>
+     <ul><li>YOLO detection.</li><li>CVAT annotation.</li><li>OCR pipeline.</li></ul>`},
+
+  {key:'extra', title:'EXTRA', color:'var(--b-yellow)', h:19, w:4,
+   left:`<h2>Competitions</h2>
+     <ul><li>Smart India Hackathon 2024 Grand Finale — Top 5.</li>
+     <li>Smart India Hackathon 2025 Grand Finale — Top 5.</li>
+     <li>Best Paper, NCISET 2025.</li></ul>`,
+   right:`<h2>Community</h2>
+     <ul><li>GSSoC 2025 contributor.</li>
+     <li>Former Vice President, AI &amp; DS Student Association.</li></ul>`},
+
+  {key:'now', title:'NOW', color:'var(--b-purple)', h:16, w:4,
+   left:`<h2>Now</h2>
+     <p>Currently learning: [add what you are learning].</p>`,
+   right:`<p>Open to ML and computer vision work.</p>
+     <p>${P('Say hello — open the envelope',MAIL)}</p>`},
+];
+
+const row = document.getElementById('row');
+const spacer = row.querySelector('.spacer');
+BOOKS.forEach(b=>{
+  const el = document.createElement('div');
+  el.className = 'book fl';
+  el.style.height = `calc(var(--px)*${b.h})`;
+  el.style.width  = `calc(var(--px)*${b.w})`;
+  el.style.background = b.color;
+  el.innerHTML = `<span class="lbl">${b.title}</span><span class="bands"></span>`;
+  el.onclick = ()=>openBook(b);
+  row.insertBefore(el, spacer);
+});
+
+function openBook(b){
+  document.getElementById('pgL').innerHTML = b.left;
+  document.getElementById('pgR').innerHTML = b.right;
+  document.getElementById('spread').style.borderColor = b.color;
+  document.getElementById('veil').classList.add('on');
+}
+document.getElementById('veil').addEventListener('click',e=>{
+  if(e.target.id==='veil') e.currentTarget.classList.remove('on');
+});
+
+/* the envelope opens the contact form */
+document.getElementById('envelope').onclick = ()=>openBook({
+  color:'var(--b-red)',
+  left:`<h2>Contact</h2>
+    <p>Write me a note.</p>
+    <p>${P('Send an email — add your address',MAIL)}</p>`,
+  right:`<h2>Elsewhere</h2>
+    <ul>
+      <li>${P('GitHub — add link',GH)}</li>
+      <li>${P('LinkedIn — add link',LI)}</li>
+      <li>${P('Resume — add link',RES)}</li>
+    </ul>
+    <p>[A form can be wired here later.]</p>`
+});
+</script>
+</body>
+</html>
