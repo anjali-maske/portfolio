@@ -1,0 +1,10 @@
+{
+  "chapter": 5,
+  "icon": "🌱",
+  "title": "Now",
+  "intro": "What I'm doing right now.",
+  "items": [
+    { "label": "Learning LLMs, RAG and AI agents" },
+    { "label": "Building projects for my portfolio" }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "chapter": 2,
+  "icon": "💡",
+  "title": "Projects",
+  "intro": "Things I built.",
+  "items": [
+    {
+      "title": "Fingerprint Blood Group Prediction",
+      "description": "Predicts blood group from a fingerprint image using transfer learning.",
+      "tags": ["VGG16", "Flask", "Python"],
+      "color": "#e8f4e8"
+    },
+    {
+      "title": "Face Liveness Detection",
+      "description": "Detects whether a face in front of a camera is real or a spoof.",
+      "tags": ["MediaPipe", "OpenCV", "Flask"],
+      "color": "#e8eef8"
+    }
+  ]
+}

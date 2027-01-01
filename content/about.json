@@ -1,0 +1,14 @@
+{
+  "chapter": 1,
+  "icon": "👩‍💻",
+  "title": "About",
+  "intro": "AI & Data Science grad who loves machine learning and computer vision.",
+  "bio": "B.Tech in Artificial Intelligence & Data Science (2022–2026), CSMSS Chhatrapati Shahu College of Engineering, Chhatrapati Sambhajinagar (DBATU). CGPA 8.10. Working in machine learning and computer vision.",
+  "skills": ["Python", "SQL", "PostgreSQL", "Flask", "REST APIs", "TensorFlow", "OpenCV", "Git/GitHub"],
+  "links": {
+    "github": "https://github.com/anjali-maske",
+    "linkedin": "PLACEHOLDER_LINKEDIN_URL",
+    "email": "PLACEHOLDER_EMAIL",
+    "resume": "PLACEHOLDER_RESUME_URL"
+  }
+}

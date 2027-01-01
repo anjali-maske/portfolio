@@ -1,0 +1,19 @@
+{
+  "chapter": 3,
+  "icon": "🏢",
+  "title": "Experience",
+  "intro": "Where I've worked.",
+  "items": [
+    {
+      "role": "Machine Vision Intern",
+      "company": "Novius Technologies India Pvt. Ltd.",
+      "location": "Pune",
+      "period": "Dec 2025 – Mar 2026",
+      "highlights": [
+        "YOLO object detection pipeline",
+        "CVAT annotation workflows",
+        "OCR pipeline development"
+      ]
+    }
+  ]
+}

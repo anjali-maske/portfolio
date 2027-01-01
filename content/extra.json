@@ -1,0 +1,13 @@
+{
+  "chapter": 4,
+  "icon": "🏆",
+  "title": "Extra Curricular",
+  "intro": "Beyond the classroom.",
+  "items": [
+    { "label": "Smart India Hackathon 2024 — Grand Finale", "detail": "Top 5 nationally" },
+    { "label": "Smart India Hackathon 2025 — Grand Finale", "detail": "Top 5 nationally" },
+    { "label": "Best Paper Award", "detail": "NCISET 2025" },
+    { "label": "GSSoC 2025", "detail": "Open source contributor" },
+    { "label": "Vice President", "detail": "AI & DS Student Association (former)" }
+  ]
+}
